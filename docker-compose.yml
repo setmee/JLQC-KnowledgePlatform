@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  onlyoffice-documentserver:
+    image: docker.1ms.run/onlyoffice/documentserver:latest
+    container_name: onlyoffice-ds
+    restart: unless-stopped
+    ports:
+      - "8443:443"   # HTTPS（推荐）
+      - "8080:80"    # HTTP（开发用）
+    environment:
+      # JWT 安全配置
+      - JWT_ENABLED=true
+      - JWT_SECRET=onlyoffice_jwt_secret_demo4_change_in_production
+      - JWT_HEADER=Authorization
+      - JWT_IN_BODY=true
+      # 允许的字符集
+      - ALLOW_PRIVATE_IP_ADDRESS=true
+      - ALLOW_META_IP_ADDRESS=true
+    volumes:
+      - onlyoffice_logs:/var/log/onlyoffice
+      - onlyoffice_data:/var/www/onlyoffice/Data
+      - onlyoffice_lib:/var/lib/onlyoffice
+      - onlyoffice_db:/var/lib/postgresql
+    # 资源限制（可根据服务器配置调整）
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+
+volumes:
+  onlyoffice_logs:
+  onlyoffice_data:
+  onlyoffice_lib:
+  onlyoffice_db:

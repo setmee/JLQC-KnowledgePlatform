@@ -1,0 +1,37 @@
+"""Test imports after refactoring"""
+import sys
+sys.path.insert(0, '.')
+
+print('Testing ppt_importer...', flush=True)
+try:
+    from app.services.ppt_importer import pptx_to_fabric
+    print('OK: ppt_importer', flush=True)
+except Exception as e:
+    print(f'ERR: ppt_importer: {e}', flush=True)
+    import traceback; traceback.print_exc()
+
+print('Testing content_storage...', flush=True)
+try:
+    from app.services.content_storage import save_content, load_content, delete_content, cleanup_document_images
+    print('OK: content_storage', flush=True)
+except Exception as e:
+    print(f'ERR: content_storage: {e}', flush=True)
+    import traceback; traceback.print_exc()
+
+print('Testing documents API...', flush=True)
+try:
+    from app.api.documents import router
+    print(f'OK: documents router, routes={len(router.routes)}', flush=True)
+except Exception as e:
+    print(f'ERR: documents: {e}', flush=True)
+    import traceback; traceback.print_exc()
+
+print('Testing ppt_exporter...', flush=True)
+try:
+    from app.services.ppt_exporter import fabric_to_pptx
+    print('OK: ppt_exporter', flush=True)
+except Exception as e:
+    print(f'ERR: ppt_exporter: {e}', flush=True)
+    import traceback; traceback.print_exc()
+
+print('All import tests done', flush=True)
